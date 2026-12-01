@@ -51,3 +51,129 @@ body:has(#product-detail:not([hidden])) .hero {
     gap: 20px;
   }
 }
+
+
+/* ========================================
+   VERGRÖSSERTE PRODUKTDETAILANSICHT
+   ======================================== */
+
+#product-detail:not([hidden]) {
+  display: block;
+  width: min(90vw, 1600px);
+  max-width: none;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 30px 0 50px;
+  box-sizing: border-box;
+}
+
+#product-detail > .product {
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  width: 100%;
+  max-width: none;
+  gap: 24px;
+  padding: 20px;
+  box-sizing: border-box;
+  align-items: start;
+}
+
+#product-detail .variant-gallery {
+  gap: 20px !important;
+  padding: 0 !important;
+}
+
+#product-detail .variant-item {
+  padding: 14px !important;
+  gap: 12px !important;
+  font-size: 17px;
+}
+
+#product-detail .variant-item img {
+  width: 100% !important;
+  max-height: 460px !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+}
+
+#product-detail .product-image {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+#product-detail .product-image img {
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+}
+
+#product-detail .product-body {
+  padding: 24px;
+  font-size: 16px;
+}
+
+#product-detail h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+#product-detail .primary,
+#product-detail .secondary {
+  font-size: 14px;
+  padding: 14px 12px;
+}
+
+#product-detail .status {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+#product-detail > .secondary {
+  margin-top: 16px;
+}
+
+/* Smartphone und Tablet */
+
+@media (max-width: 850px) {
+
+  #product-detail:not([hidden]) {
+    width: 94vw;
+    margin-top: 15px;
+  }
+
+  #product-detail > .product {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 12px;
+  }
+
+  #product-detail .variant-gallery {
+    gap: 10px !important;
+  }
+
+  #product-detail .variant-item {
+    padding: 8px !important;
+    font-size: 14px;
+  }
+
+  #product-detail .variant-item img {
+    max-height: 300px !important;
+  }
+
+  #product-detail .product-body {
+    padding: 12px;
+  }
+
+  #product-detail h2 {
+    font-size: 26px;
+  }
+
+  #product-detail .primary,
+  #product-detail .secondary {
+    font-size: 12px;
+    padding: 12px 8px;
+  }
+}
