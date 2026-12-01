@@ -1,3 +1,4 @@
+
 window.WISHLIST_PRODUCTS = [
   {
     "id": "bademantel",
@@ -23,7 +24,7 @@ window.WISHLIST_PRODUCTS = [
     "name": "Rubbel-Weltkarte – USA mit Bundesstaaten",
     "category": "Freizeit",
     "brand": "",
-    "description": "Eine Rubbelkarte mit einer detaillierten Darstellung der US-Bundesstaaten.",
+    "description": "Eine Rubbel-Weltkarte mit detaillierter Darstellung der US-Bundesstaaten.",
     "price": "",
     "links": [
       {
@@ -35,9 +36,9 @@ window.WISHLIST_PRODUCTS = [
   },
   {
     "id": "schaeler",
-    "name": "Hochwertiger Obst- und Gemüseschäler",
+    "name": "Obst- und Gemüseschäler",
     "category": "Küche",
-    "brand": "Victorinox / WMF",
+    "brand": "",
     "description": "Ein hochwertiger, langlebiger Schäler.",
     "price": "",
     "links": [
@@ -53,7 +54,7 @@ window.WISHLIST_PRODUCTS = [
     "name": "Mützen",
     "category": "Accessoires",
     "brand": "Columbia / Helly Hansen / Marc O’Polo",
-    "description": "Vier Mützen zur Auswahl. Je nach Angebot kann der Einzelkauf von Mütze und Schal günstiger sein als das Kombipaket. Bitte die Preise inklusive Versand vergleichen.",
+    "description": "Vier Mützen zur Auswahl. Bitte nur eine Variante auswählen. Je nach Angebot kann der Einzelkauf von Mütze und Schal günstiger sein als das Kombipaket.",
     "price": "",
     "links": [
       {
@@ -61,7 +62,7 @@ window.WISHLIST_PRODUCTS = [
         "url": "https://www.peek-cloppenburg.de/de/p/columbia-muetze-in-strick-optik-modell-columbia-kitt-2083161"
       },
       {
-        "label": "Helly Hansen – Soft Rib Beanie, Snow",
+        "label": "Helly Hansen – Soft Rib Beanie",
         "url": "https://www.hellyhansen.com/de_de/soft-rib-beanie-67531"
       },
       {
@@ -69,7 +70,7 @@ window.WISHLIST_PRODUCTS = [
         "url": "https://www.marc-o-polo.com/de-de/p/muetze-aus-reiner-bio-baumwolle-5000009065_0001#size=OneSize"
       },
       {
-        "label": "Marc O’Polo – Wooden Earth (nahezu Schwarz)",
+        "label": "Marc O’Polo – Wooden Earth",
         "url": "https://www.marc-o-polo.com/de-de/p/muetze-aus-reiner-bio-baumwolle-5000009065_0013#size=OneSize"
       }
     ],
@@ -80,7 +81,7 @@ window.WISHLIST_PRODUCTS = [
     "name": "Schals",
     "category": "Accessoires",
     "brand": "GANT / Marc O’Polo / Hackett London",
-    "description": "Je nach Angebot kann der Einzelkauf von Mütze und Schal günstiger sein als das Kombipaket. Bitte beide GANT-Farbvarianten gemeinsam bei Boozt bestellen, damit ich sie vergleichen kann und möglichst keine Versandkosten entstehen. Der Hackett-Schal bleibt auch bei vorübergehender Nichtverfügbarkeit auf der Liste.",
+    "description": "Bitte beide GANT-Farbvarianten gemeinsam bestellen, damit ich sie vergleichen kann. Beim Einzelkauf von Mütze und Schal bitte die Preise mit dem Kombipaket vergleichen. Der Hackett-Schal bleibt auch bei vorübergehender Nichtverfügbarkeit auf der Liste.",
     "price": "",
     "links": [
       {
@@ -92,7 +93,7 @@ window.WISHLIST_PRODUCTS = [
         "url": "https://www.boozt.com/de/de/gant-clothing/herringbone-scarf_33132273/232793669"
       },
       {
-        "label": "Marc O’Polo – Dunkelbraun",
+        "label": "Marc O’Polo – Braun",
         "url": "https://www.zalando.de/marc-opolo-schal-brown-ma352g060-o11.html"
       },
       {
@@ -107,7 +108,7 @@ window.WISHLIST_PRODUCTS = [
     "name": "Mütze & Schal – Kombipaket",
     "category": "Accessoires",
     "brand": "Marc O’Polo",
-    "description": "Set aus Bio-Baumwolle in Driftwood Haze (Beige). Bitte vor dem Kauf die Preise der Einzelprodukte inklusive Versand mit dem Setpreis vergleichen.",
+    "description": "Set aus reiner Bio-Baumwolle in Driftwood Haze (Beige). Bitte vor dem Kauf die Preise der Einzelprodukte inklusive Versand mit dem Setpreis vergleichen.",
     "price": "",
     "links": [
       {
@@ -118,21 +119,11 @@ window.WISHLIST_PRODUCTS = [
     "image": ""
   },
   {
-    "id": "ps5-headset",
-    "name": "PS5-Gaming-Headset",
-    "category": "Technik",
-    "brand": "SteelSeries / HyperX / Turtle Beach",
-    "description": "Ein Gaming-Headset für die PlayStation 5.",
-    "price": "",
-    "links": [],
-    "image": ""
-  },
-  {
     "id": "schneidebrett",
-    "name": "Hochwertiges Schneidebrett",
+    "name": "Hochwertiges WMF-Schneidebrett",
     "category": "Küche",
-    "brand": "Hasegawa",
-    "description": "Ein hochwertiges und messerschonendes Schneidebrett.",
+    "brand": "WMF",
+    "description": "Ein hochwertiges Schneidebrett von WMF. Das genaue Modell wird noch ergänzt.",
     "price": "",
     "links": [],
     "image": ""
@@ -142,7 +133,7 @@ window.WISHLIST_PRODUCTS = [
     "name": "Dämpfeinsatz",
     "category": "Küche",
     "brand": "",
-    "description": "Ein passender Dämpfeinsatz für Töpfe.",
+    "description": "Ein Dämpfeinsatz zum schonenden Garen von Lebensmitteln.",
     "price": "",
     "links": [
       {
@@ -191,10 +182,10 @@ window.WISHLIST_PRODUCTS = [
   },
   {
     "id": "delonghi-siebtraeger",
-    "name": "De’Longhi Dedica Style EC685.M – Silber",
+    "name": "De’Longhi Dedica Style – Silber",
     "category": "Küche",
     "brand": "De’Longhi",
-    "description": "Kompakte Siebträgermaschine mit professionellem Milchaufschäumer und Metallgehäuse.",
+    "description": "Kompakte Siebträgermaschine mit Milchaufschäumer und Metallgehäuse.",
     "details": "Modell EC685.M in Silber/Metall.",
     "price": "",
     "links": [
@@ -204,20 +195,5 @@ window.WISHLIST_PRODUCTS = [
       }
     ],
     "image": "https://m.media-amazon.com/images/I/61k2ShP4jKL._AC_SL1500_.jpg"
-  },
-  {
-    "id": "handgripper",
-    "name": "Handgripper-Set mit Finger-Expander",
-    "category": "Freizeit",
-    "brand": "",
-    "description": "Handkrafttraining mit verstellbarem Widerstand und Finger-Expander.",
-    "price": "",
-    "links": [
-      {
-        "label": "Bei Amazon ansehen",
-        "url": "https://amzn.eu/d/02YKRC6E"
-      }
-    ],
-    "image": ""
   }
 ];
