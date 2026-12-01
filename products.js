@@ -81,7 +81,7 @@ window.WISHLIST_PRODUCTS = [
     "name": "Schals",
     "category": "Accessoires",
     "brand": "GANT / Marc O’Polo / Hackett London",
-    "description": "Bitte beide GANT-Farbvarianten gemeinsam bestellen, damit ich sie vergleichen kann. Beim Einzelkauf von Mütze und Schal bitte die Preise mit dem Kombipaket vergleichen. Der Hackett-Schal bleibt auch bei vorübergehender Nichtverfügbarkeit auf der Liste.",
+    "description": "Bitte beide GANT-Farbvarianten gemeinsam bestellen, damit ich sie vergleichen kann und möglichst keine Versandkosten entstehen. Beim Einzelkauf von Mütze und Schal bitte die Preise mit dem Kombipaket vergleichen. Der Hackett-Schal bleibt auch bei vorübergehender Nichtverfügbarkeit auf der Liste.",
     "price": "",
     "links": [
       {
@@ -120,12 +120,17 @@ window.WISHLIST_PRODUCTS = [
   },
   {
     "id": "schneidebrett",
-    "name": "Hochwertiges WMF-Schneidebrett",
+    "name": "WMF-Schneidebrett",
     "category": "Küche",
     "brand": "WMF",
-    "description": "Ein hochwertiges Schneidebrett von WMF. Das genaue Modell wird noch ergänzt.",
+    "description": "Hochwertiges, klingenschonendes Schneidebrett in Stirnholzoptik.",
     "price": "",
-    "links": [],
+    "links": [
+      {
+        "label": "Bei Amazon ansehen",
+        "url": "https://www.amazon.de/dp/B07TV8S14K"
+      }
+    ],
     "image": ""
   },
   {
@@ -148,9 +153,14 @@ window.WISHLIST_PRODUCTS = [
     "name": "Bicycle Rider Back Pokerdeck",
     "category": "Freizeit",
     "brand": "Bicycle",
-    "description": "Standard Index, bevorzugt in Rot oder Blau.",
+    "description": "Klassische Spielkarten für Kartenspiele und Kartentricks. Standard Index, bevorzugt in Rot oder Blau.",
     "price": "",
-    "links": [],
+    "links": [
+      {
+        "label": "Bei Amazon ansehen",
+        "url": "https://www.amazon.de/dp/B00001QHVP"
+      }
+    ],
     "image": ""
   },
   {
