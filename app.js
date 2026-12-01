@@ -18,6 +18,8 @@ const categories = [
   ...new Set(window.WISHLIST_PRODUCTS.map(p => p.category))
 ];
 
+// Kategorien und Filter
+
 categories.forEach(category => {
   const button = document.createElement("button");
 
@@ -39,17 +41,25 @@ categories.forEach(category => {
   filtersEl.appendChild(button);
 });
 
+// Navigation
+
 function openProduct(product) {
   const url = new URL(window.location.href);
+
   url.searchParams.set("produkt", product.id);
+
   history.pushState({}, "", url);
+
   renderRoute();
 }
 
 function backToWishlist() {
   const url = new URL(window.location.href);
+
   url.searchParams.delete("produkt");
+
   history.pushState({}, "", url);
+
   renderRoute();
 }
 
@@ -70,6 +80,7 @@ function renderRoute() {
       renderDetail(product);
 
       window.scrollTo(0, 0);
+
       return;
     }
   }
@@ -80,6 +91,8 @@ function renderRoute() {
   renderWishlist();
 }
 
+// Preisformatierung
+
 function formatPrice(value) {
   return new Intl.NumberFormat("de-DE", {
     style: "currency",
@@ -87,7 +100,119 @@ function formatPrice(value) {
   }).format(value);
 }
 
-// Bilder und Händlerlinks der Auswahlmöglichkeiten
+// Reservierungsstatus einzelner Varianten
+
+function getReservationStatus(product, link) {
+  const itemId = link?.id || product.id;
+
+  const directReservation = reservations[itemId];
+
+  if (directReservation) {
+    return {
+      available: false,
+      reserved: true,
+      blocked: false,
+      label: "Bereits reserviert"
+    };
+  }
+
+  const group =
+    link?.reservationGroup ||
+    product.reservationGroup;
+
+  if (group) {
+    const groupReserved = window.WISHLIST_PRODUCTS.some(p =>
+      (p.links || []).some(l =>
+        (l.reservationGroup || p.reservationGroup) === group &&
+        Boolean(reservations[l.id || p.id])
+      )
+    );
+
+    if (groupReserved) {
+      return {
+        available: false,
+        reserved: false,
+        blocked: true,
+        label: "Andere Variante reserviert"
+      };
+    }
+  }
+
+  return {
+    available: true,
+    reserved: false,
+    blocked: false,
+    label: "Wunsch reservieren"
+  };
+}
+
+// Einheitlicher Reservierungsbutton
+
+function createReserveButton(product, link) {
+  const state = getReservationStatus(product, link);
+
+  const button = document.createElement("button");
+
+  button.className = "primary";
+  button.textContent = state.label;
+  button.disabled = !state.available;
+
+  button.style.opacity =
+    state.available ? "1" : ".55";
+
+  button.addEventListener("click", () => {
+    openReservation(product, link);
+  });
+
+  return button;
+}
+
+// Statusanzeige
+
+function createStatus(product, link) {
+  const state = getReservationStatus(product, link);
+
+  const status = document.createElement("div");
+
+  status.className =
+    "status" + (!state.available ? " reserved" : "");
+
+  if (state.reserved) {
+    status.textContent = "Bereits vergeben";
+  } else if (state.blocked) {
+    status.textContent = "Andere Variante bereits vergeben";
+  } else {
+    status.textContent = "Noch verfügbar";
+  }
+
+  return status;
+}
+
+// Verfügbare Varianten zählen
+
+function countAvailableVariants(product) {
+  return (product.links || []).filter(link =>
+    getReservationStatus(product, link).available
+  ).length;
+}
+
+// Händlerlink
+
+function createShopLink(link, label) {
+  const a = document.createElement("a");
+
+  a.className = "secondary";
+  a.href = link.url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+
+  a.textContent =
+    label || link.label || "Zum Produkt";
+
+  return a;
+}
+
+// Bildergalerie für mehrere Varianten
 
 function createVariantGallery(product) {
   const gallery = document.createElement("div");
@@ -120,7 +245,7 @@ function createVariantGallery(product) {
       overflow: "hidden"
     });
 
-    // Hinweis ausschließlich bei bevorzugter Variante
+    // Bevorzugte Farbe und Angebotshinweis
 
     if (link.offerNotice) {
       const notice = document.createElement("div");
@@ -136,7 +261,7 @@ function createVariantGallery(product) {
       item.appendChild(notice);
     }
 
-    // Individuelles Produktbild
+    // Produktbild
 
     if (link.image) {
       const img = document.createElement("img");
@@ -157,7 +282,7 @@ function createVariantGallery(product) {
       item.appendChild(img);
     }
 
-    // Name der Auswahlmöglichkeit
+    // Produktname
 
     const label = document.createElement("div");
 
@@ -170,7 +295,7 @@ function createVariantGallery(product) {
 
     item.appendChild(label);
 
-    // Hinterlegte Angebotspreise
+    // Angebotspreise
 
     if (typeof link.offerPrice === "number") {
       const priceRow = document.createElement("div");
@@ -188,7 +313,8 @@ function createVariantGallery(product) {
       ) {
         const oldPrice = document.createElement("span");
 
-        oldPrice.textContent = formatPrice(link.originalPrice);
+        oldPrice.textContent =
+          formatPrice(link.originalPrice);
 
         oldPrice.style.textDecoration = "line-through";
         oldPrice.style.opacity = ".65";
@@ -198,11 +324,14 @@ function createVariantGallery(product) {
 
       const newPrice = document.createElement("span");
 
-      newPrice.textContent = formatPrice(link.offerPrice);
+      newPrice.textContent =
+        formatPrice(link.offerPrice);
+
       newPrice.style.fontWeight = "600";
       newPrice.style.color = "#15803d";
 
       priceRow.appendChild(newPrice);
+
       item.appendChild(priceRow);
 
       const priceNote = document.createElement("div");
@@ -215,22 +344,38 @@ function createVariantGallery(product) {
       item.appendChild(priceNote);
     }
 
-    // Individueller Händlerlink
+    // Händlerlink
 
-    const a = document.createElement("a");
+    const shopLink = createShopLink(link, "Zum Produkt");
 
-    a.className = "secondary";
-    a.href = link.url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.textContent = "Zum Produkt";
-
-    Object.assign(a.style, {
+    Object.assign(shopLink.style, {
       marginTop: "auto",
       textAlign: "center"
     });
 
-    item.appendChild(a);
+    item.appendChild(shopLink);
+
+    // Eigener Reservierungsbutton für jede Variante
+
+    const reserveButton = createReserveButton(
+      product,
+      link
+    );
+
+    Object.assign(reserveButton.style, {
+      width: "100%",
+      whiteSpace: "normal",
+      boxSizing: "border-box"
+    });
+
+    item.appendChild(reserveButton);
+
+    // Individueller Status
+
+    const status = createStatus(product, link);
+
+    item.appendChild(status);
+
     gallery.appendChild(item);
   });
 
@@ -243,9 +388,12 @@ function renderDetail(product) {
   detailPage.innerHTML = "";
 
   const card = document.createElement("article");
+
   card.className = "product";
 
-  const hasVariants = (product.links || []).length > 1;
+  const links = product.links || [];
+
+  const hasVariants = links.length > 1;
 
   let image;
 
@@ -253,6 +401,7 @@ function renderDetail(product) {
     image = createVariantGallery(product);
   } else {
     image = document.createElement("div");
+
     image.className = "product-image";
 
     if (product.image) {
@@ -268,19 +417,24 @@ function renderDetail(product) {
   }
 
   const body = document.createElement("div");
+
   body.className = "product-body";
 
   const category = document.createElement("div");
+
   category.className = "category";
   category.textContent = product.category;
 
   const title = document.createElement("h2");
+
   title.textContent = product.name;
 
   const description = document.createElement("p");
+
   description.textContent = product.description;
 
   const brand = document.createElement("div");
+
   brand.className = "brand-line";
 
   brand.textContent = product.brand
@@ -293,6 +447,7 @@ function renderDetail(product) {
     const details = document.createElement("p");
 
     details.textContent = product.details;
+
     body.appendChild(details);
   }
 
@@ -300,65 +455,49 @@ function renderDetail(product) {
     const price = document.createElement("p");
 
     price.textContent = `Preis: ${product.price}`;
+
     body.appendChild(price);
   }
 
   const actions = document.createElement("div");
+
   actions.className = "product-actions";
 
-  // Einzelprodukte behalten ihre bisherigen Händlerlinks.
-  // Bei mehreren Varianten stehen die Links direkt am Bild.
-
   if (!hasVariants) {
-    (product.links || []).forEach(link => {
-      const a = document.createElement("a");
-
-      a.className = "secondary";
-      a.href = link.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = link.label || "Zum Produkt";
-
-      actions.appendChild(a);
+    links.forEach(link => {
+      actions.appendChild(createShopLink(link));
     });
+
+    actions.appendChild(
+      createReserveButton(product, links[0])
+    );
+
+    body.append(
+      actions,
+      createStatus(product, links[0])
+    );
+  } else {
+    const available = countAvailableVariants(product);
+
+    const status = document.createElement("div");
+
+    status.className =
+      "status" + (available === 0 ? " reserved" : "");
+
+    status.textContent =
+      `${available} von ${links.length} Varianten verfügbar`;
+
+    body.appendChild(status);
   }
 
-  const reservation = reservations[product.id];
-
-  const reserve = document.createElement("button");
-
-  reserve.className = "primary";
-
-  reserve.textContent = reservation
-    ? "Bereits reserviert"
-    : "Wunsch reservieren";
-
-  reserve.disabled = Boolean(reservation);
-  reserve.style.opacity = reservation ? ".55" : "1";
-
-  reserve.addEventListener("click", () =>
-    openReservation(product)
-  );
-
-  actions.appendChild(reserve);
-
-  const status = document.createElement("div");
-
-  status.className =
-    "status" + (reservation ? " reserved" : "");
-
-  status.textContent = reservation
-    ? `Reserviert von ${reservation.name}`
-    : "Noch verfügbar";
-
-  body.append(actions, status);
-
   card.append(image, body);
+
   detailPage.appendChild(card);
 
   const back = document.createElement("button");
 
   back.className = "secondary";
+
   back.textContent = "← Zurück zur Wunschliste";
 
   back.addEventListener("click", backToWishlist);
@@ -366,7 +505,7 @@ function renderDetail(product) {
   detailPage.appendChild(back);
 }
 
-// Hauptseite – unverändert
+// Hauptseite
 
 function renderWishlist() {
   const query = searchEl.value
@@ -390,7 +529,9 @@ function renderWishlist() {
   productsEl.innerHTML = "";
 
   shown.forEach(p => {
-    const reservation = reservations[p.id];
+    const links = p.links || [];
+
+    const hasVariants = links.length > 1;
 
     const card = document.createElement("article");
 
@@ -421,6 +562,7 @@ function renderWishlist() {
     });
 
     const image = document.createElement("div");
+
     image.className = "product-image";
 
     if (p.image) {
@@ -435,19 +577,24 @@ function renderWishlist() {
     }
 
     const body = document.createElement("div");
+
     body.className = "product-body";
 
     const category = document.createElement("div");
+
     category.className = "category";
     category.textContent = p.category;
 
     const title = document.createElement("h3");
+
     title.textContent = p.name;
 
     const desc = document.createElement("p");
+
     desc.textContent = p.description;
 
     const brand = document.createElement("div");
+
     brand.className = "brand-line";
 
     brand.textContent = p.brand
@@ -455,45 +602,46 @@ function renderWishlist() {
       : "Marke / Modell noch offen";
 
     const actions = document.createElement("div");
+
     actions.className = "product-actions";
 
-    (p.links || []).forEach(link => {
-      const a = document.createElement("a");
+    // Bisherige Händlerlinks beibehalten
 
-      a.className = "secondary";
-      a.href = link.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = link.label || "Zum Produkt";
-
-      actions.appendChild(a);
+    links.forEach(link => {
+      actions.appendChild(createShopLink(link));
     });
 
-    const reserve = document.createElement("button");
+    let status;
 
-    reserve.className = "primary";
+    if (hasVariants) {
+      const available = countAvailableVariants(p);
 
-    reserve.textContent = reservation
-      ? "Bereits reserviert"
-      : "Wunsch reservieren";
+      const chooseButton = document.createElement("button");
 
-    reserve.disabled = Boolean(reservation);
-    reserve.style.opacity = reservation ? ".55" : "1";
+      chooseButton.className = "primary";
 
-    reserve.addEventListener("click", () =>
-      openReservation(p)
-    );
+      chooseButton.textContent = "Varianten ansehen";
 
-    actions.appendChild(reserve);
+      chooseButton.addEventListener("click", () => {
+        openProduct(p);
+      });
 
-    const status = document.createElement("div");
+      actions.appendChild(chooseButton);
 
-    status.className =
-      "status" + (reservation ? " reserved" : "");
+      status = document.createElement("div");
 
-    status.textContent = reservation
-      ? `Reserviert von ${reservation.name}`
-      : "Noch verfügbar";
+      status.className =
+        "status" + (available === 0 ? " reserved" : "");
+
+      status.textContent =
+        `${available} von ${links.length} Varianten verfügbar`;
+    } else {
+      actions.appendChild(
+        createReserveButton(p, links[0])
+      );
+
+      status = createStatus(p, links[0]);
+    }
 
     body.append(
       category,
@@ -505,6 +653,7 @@ function renderWishlist() {
     );
 
     card.append(image, body);
+
     productsEl.appendChild(card);
   });
 
@@ -514,28 +663,49 @@ function renderWishlist() {
   }
 }
 
-// Reservierungsfunktion – unverändert
+// Reservierungsdialog
 
-function openReservation(product) {
+function openReservation(product, link) {
   if (!API_BASE) {
     alert(
-      "Die Reservierungsfunktion ist noch nicht aktiviert. Bitte zuerst den Cloudflare-Worker einrichten (Anleitung in README)."
+      "Die Reservierungsfunktion wird noch eingerichtet."
     );
 
     return;
   }
 
-  selectedProduct = product;
+  const state = getReservationStatus(product, link);
+
+  if (!state.available) {
+    alert("Dieser Wunsch ist nicht mehr verfügbar.");
+
+    return;
+  }
+
+  selectedProduct = {
+    id: link?.id || product.id,
+    parentId: product.id,
+    name: (product.links || []).length > 1
+      ? link.label
+      : product.name,
+    reservationGroup:
+      link?.reservationGroup ||
+      product.reservationGroup ||
+      null
+  };
 
   document.getElementById("dialog-title").textContent =
-    product.name;
+    selectedProduct.name;
 
   document.getElementById("reserve-error").textContent =
     "";
 
   form.reset();
+
   dialog.showModal();
 }
+
+// Dialog schließen
 
 document
   .getElementById("close-dialog")
@@ -547,6 +717,8 @@ searchEl.addEventListener("input", renderWishlist);
 
 window.addEventListener("popstate", renderRoute);
 
+// Reservierung speichern
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -555,6 +727,7 @@ form.addEventListener("submit", async event => {
   const button = document.getElementById("reserve-submit");
 
   button.disabled = true;
+
   button.textContent = "Wird gespeichert …";
 
   try {
@@ -592,7 +765,8 @@ form.addEventListener("submit", async event => {
     };
 
     dialog.close();
-    renderRoute();
+
+    await loadReservations();
 
   } catch (error) {
     document.getElementById("reserve-error").textContent =
@@ -600,19 +774,26 @@ form.addEventListener("submit", async event => {
 
   } finally {
     button.disabled = false;
+
     button.textContent = "Verbindlich reservieren";
   }
 });
 
+// Gespeicherte Reservierungen laden
+
 async function loadReservations() {
   if (!API_BASE) {
     renderRoute();
+
     return;
   }
 
   try {
     const response = await fetch(
-      `${API_BASE}/reservations`
+      `${API_BASE}/reservations`,
+      {
+        cache: "no-store"
+      }
     );
 
     if (response.ok) {
