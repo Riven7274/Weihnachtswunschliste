@@ -268,3 +268,80 @@ window.WISHLIST_PRODUCTS = [
     "image": "https://m.media-amazon.com/images/I/61k2ShP4jKL._AC_SL1500_.jpg"
   }
 ];
+
+
+/* =========================================
+   WEIHNACHTSWUNSCHLISTE 2026
+   Preisangaben und Orientierungspreise
+   ========================================= */
+
+(function () {
+  const products = window.WISHLIST_PRODUCTS;
+
+  if (!Array.isArray(products)) return;
+
+  const priceGuide = {
+    "bademantel": "ca. 90–120 €",
+    "weltkarte": "ca. 20–30 €",
+    "schaeler": "ca. 5–15 €",
+    "muetze": "ca. 20–40 €",
+    "schal": "je nach Variante",
+    "muetze-schal-set": "ca. 60–90 €",
+    "schneidebrett": "ca. 50–100 €",
+    "daempfeinsatz": "ca. 15–30 €",
+    "pokerkarten": "ca. 5–10 €",
+    "buecher": "ca. 15–30 € pro Buch",
+    "delonghi-siebtraeger": "ca. 120 €",
+    "handgripper": "ca. 15–25 €",
+    "ps5-headset": "ca. 50–100 €"
+  };
+
+  const variantPrices = {
+    "bademantel": [
+      ["Maxi", "ca. 90–120 €"],
+      ["Kapuze", "ca. 90–120 €"]
+    ],
+
+    "muetze": [
+      ["Columbia", "ca. 20–30 €"],
+      ["Helly Hansen", "ca. 25–35 €"],
+      ["Marc", "ca. 25–40 €"]
+    ],
+
+    "schal": [
+      ["GANT", "Preis beim Händler"],
+      ["Marc", "ca. 45 €"],
+      ["Hackett", "Preis beim Händler"]
+    ],
+
+    "buecher": [
+      ["", "ca. 15–30 €"]
+    ]
+  };
+
+  products.forEach(product => {
+
+    if (priceGuide[product.id] && !product.price) {
+      product.price = priceGuide[product.id];
+    }
+
+    if (!Array.isArray(product.links)) return;
+
+    const variants = variantPrices[product.id] || [];
+
+    product.links.forEach(link => {
+
+      const label = String(link.label || "")
+        .toLowerCase();
+
+      const match = variants.find(([keyword]) =>
+        label.includes(keyword.toLowerCase())
+      );
+
+      if (match && !link.price) {
+        link.price = match[1];
+      }
+    });
+  });
+
+})();
