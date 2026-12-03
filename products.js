@@ -345,3 +345,46 @@ window.WISHLIST_PRODUCTS = [
   });
 
 })();
+
+
+/* =========================================
+   De'Longhi Dedica – Farbvarianten
+   ========================================= */
+
+(function () {
+
+  const product = window.WISHLIST_PRODUCTS.find(
+    item => item.id === "delonghi-siebtraeger"
+  );
+
+  if (!product) return;
+
+  product.name = "De’Longhi Dedica Style EC685";
+
+  product.description =
+    "Kompakte Siebträgermaschine mit " +
+    "professionellem Milchaufschäumer. " +
+    "Zwei Farben zur Auswahl. " +
+    "Bitte nur eine Variante auswählen.";
+
+  product.details =
+    "De’Longhi Dedica Style in Silber oder Schwarz.";
+
+  product.price = "ab 119 €";
+
+  product.links = [
+    {
+      label: "Silber – Amazon",
+      url: "https://www.amazon.de/dp/B06WGTZ874",
+      price: "119 €",
+      image: product.image
+    },
+    {
+      label: "Schwarz – Amazon",
+      url: "https://www.amazon.de/dp/B06X3Z9MF3",
+      price: "124 €",
+      image: "https://m.media-amazon.com/images/I/610gphd+KlL._AC_SL1500_.jpg"
+    }
+  ];
+
+})();
