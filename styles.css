@@ -177,3 +177,170 @@ body:has(#product-detail:not([hidden])) .hero {
     padding: 12px 8px;
   }
 }
+
+
+/* =========================================
+   WEIHNACHTSDESIGN 2026
+   ========================================= */
+
+:root {
+  --christmas-green: #234638;
+  --christmas-red: #943b40;
+  --christmas-gold: #b69a62;
+  --christmas-cream: #faf7f0;
+  --christmas-border: #e4dac7;
+}
+
+/* Persönliche Begrüßung */
+
+.christmas-welcome {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 24px 0 32px;
+  padding: 32px 24px;
+  border: 1px solid var(--christmas-border);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    #fffdf8,
+    #f4eee2
+  );
+  color: var(--christmas-green);
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+}
+
+.christmas-decoration {
+  color: var(--christmas-gold);
+  font-size: 24px;
+  letter-spacing: 12px;
+  margin-bottom: 16px;
+}
+
+.christmas-welcome h2 {
+  color: var(--christmas-green);
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+.christmas-welcome p {
+  color: #49554e;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 10px auto;
+}
+
+/* Budget, Abstimmung und Preishinweise */
+
+.christmas-information {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px auto;
+}
+
+.christmas-info-item {
+  padding: 18px 14px;
+  border: 1px solid var(--christmas-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  text-align: center;
+}
+
+.christmas-info-item strong {
+  display: block;
+  color: var(--christmas-green);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.christmas-info-item span {
+  display: block;
+  color: #626962;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.christmas-welcome .christmas-signature {
+  color: var(--christmas-red);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-top: 24px;
+}
+
+/* Preisangaben */
+
+.christmas-product-price {
+  display: block;
+  width: fit-content;
+  margin: 10px 0;
+  padding: 6px 12px;
+  border: 1px solid #dce5db;
+  border-radius: 8px;
+  background: #f0f5ee;
+  color: var(--christmas-green);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Reservierungen vorläufig ausblenden */
+
+.reservation-paused {
+  display: none !important;
+}
+
+/* Weihnachtliche Akzente */
+
+body {
+  background-color: var(--christmas-cream);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+::selection {
+  background: #e4dac7;
+  color: var(--christmas-green);
+}
+
+/* Optimierung für Smartphones */
+
+@media (max-width: 650px) {
+  .christmas-welcome {
+    margin: 16px 0 24px;
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .christmas-information {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .christmas-info-item {
+    padding: 14px;
+  }
+
+  .christmas-welcome h2 {
+    font-size: 30px;
+  }
+
+  .christmas-welcome p {
+    font-size: 14px;
+  }
+
+  .christmas-decoration {
+    font-size: 20px;
+    letter-spacing: 8px;
+  }
+
+  .christmas-product-price {
+    font-size: 14px;
+  }
+}
