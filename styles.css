@@ -575,3 +575,693 @@ footer {
     font-size: 15px;
   }
 }
+
+
+/* =========================================
+   WEIHNACHTSDESIGN 2026
+   Festliche Startseite – finale Gestaltung
+   ========================================= */
+
+:root {
+  --festive-green: #123d2b;
+  --festive-dark-green: #09291c;
+  --festive-gold: #d7ad60;
+  --festive-light-gold: #f3d89c;
+  --festive-red: #a51f32;
+  --festive-cream: #fff7e9;
+}
+
+
+/* Warmer Seitenhintergrund */
+
+html {
+  background: #fff7e9;
+}
+
+body {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #fffaf0 0%,
+      #f5e8d3 65%,
+      #efe1ca 100%
+    );
+}
+
+
+/* Kopfzeile */
+
+header {
+  border-bottom: 1px solid
+    rgba(184, 145, 75, 0.55);
+}
+
+
+/* Grosser Weihnachtsbanner */
+
+#christmas-welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: min(94vw, 1700px);
+  max-width: none;
+
+  left: 50%;
+  transform: translateX(-50%);
+
+  box-sizing: border-box;
+
+  margin: 30px 0 45px;
+  padding: 45px 55px 35px;
+
+  border: 3px solid #d7ad60;
+  border-radius: 25px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 15%,
+      #285e43,
+      #123d2b 55%,
+      #09291c 100%
+    );
+
+  color: #fff7e9;
+
+  box-shadow:
+    0 15px 40px rgba(100, 67, 25, 0.20),
+    inset 0 0 50px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Alte Zierlinien entfernen */
+
+#christmas-welcome::before,
+#christmas-welcome::after {
+  display: none;
+}
+
+
+/* Inhalt vor der Dekoration */
+
+.festive-content {
+  position: relative;
+  z-index: 3;
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+
+/* Ho Ho Ho */
+
+.festive-hohoho {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+
+  font-size: clamp(36px, 5vw, 66px);
+  line-height: 1.1;
+
+  color: #f3d89c;
+  letter-spacing: 3px;
+
+  margin-bottom: 14px;
+
+  text-shadow:
+    0 2px 8px rgba(0,0,0,0.2);
+}
+
+.festive-hohoho span {
+  font-size: 0.65em;
+  font-style: normal;
+}
+
+
+/* Grosse Weihnachtsueberschrift */
+
+#christmas-welcome .festive-heading {
+  font-family: Georgia, serif;
+  font-weight: 500;
+
+  font-size: clamp(38px, 5.5vw, 76px);
+  line-height: 1.15;
+
+  color: #fff7e9;
+
+  margin: 8px 0 24px;
+
+  letter-spacing: 0.5px;
+
+  text-shadow:
+    0 3px 12px rgba(0,0,0,0.20);
+}
+
+
+/* Persoenlicher Einleitungstext */
+
+#christmas-welcome .festive-introduction {
+  max-width: 1000px;
+
+  margin: 8px auto;
+
+  color: #fff7e9;
+
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.65;
+}
+
+
+/* Goldene horizontale Trennlinie */
+
+.festive-gold-divider {
+  position: relative;
+
+  height: 1px;
+
+  margin: 35px auto 28px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d7ad60 20%,
+    #f3d89c 50%,
+    #d7ad60 80%,
+    transparent
+  );
+}
+
+.festive-gold-divider span {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  padding: 0 14px;
+
+  color: #f3d89c;
+  background: #173f2d;
+
+  font-size: 19px;
+}
+
+
+/* Drei Hinweise ohne einzelne Kaestchen */
+
+#christmas-welcome .christmas-information {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 0;
+
+  margin: 24px auto;
+  width: 100%;
+}
+
+
+/* Alte Boxgestaltung ueberschreiben */
+
+#christmas-welcome .christmas-info-item {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 18px;
+
+  padding: 12px 26px;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+
+  text-align: left;
+}
+
+#christmas-welcome
+.christmas-info-item
++ .christmas-info-item {
+
+  border-left: 1px solid
+    rgba(243, 216, 156, 0.65);
+
+}
+
+
+/* Goldene Symbole */
+
+.festive-info-icon {
+  flex: 0 0 48px;
+
+  width: 48px;
+  height: 48px;
+
+  color: #f3d89c;
+}
+
+.festive-info-icon svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+/* Ueberschriften der Hinweise */
+
+#christmas-welcome
+.christmas-info-item strong {
+
+  display: block;
+
+  margin: 0 0 8px;
+
+  color: #fff7e9;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+/* Texte der Hinweise */
+
+#christmas-welcome
+.christmas-info-item span {
+
+  display: block;
+
+  color: #f5ead6;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* Persoenlicher Abschluss */
+
+#christmas-welcome .festive-signature {
+  margin: 28px auto 0;
+
+  color: #f3d89c;
+
+  font-family: Georgia, serif;
+  font-style: italic;
+
+  font-size: 23px;
+}
+
+
+/* Dezente Sterne und Schneeflocken */
+
+.festive-snow {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  color: #f3d89c;
+}
+
+.festive-snow span {
+  position: absolute;
+
+  opacity: 0.18;
+
+  font-size: 30px;
+}
+
+.festive-snow span:nth-child(1) {
+  left: 8%;
+  top: 32%;
+}
+
+.festive-snow span:nth-child(2) {
+  left: 20%;
+  top: 10%;
+}
+
+.festive-snow span:nth-child(3) {
+  right: 12%;
+  top: 28%;
+}
+
+.festive-snow span:nth-child(4) {
+  right: 22%;
+  top: 8%;
+}
+
+.festive-snow span:nth-child(5) {
+  right: 7%;
+  bottom: 12%;
+}
+
+
+/* Stilisierte Tannenzweige */
+
+.festive-branch {
+  position: absolute;
+
+  width: 210px;
+  height: 155px;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  opacity: 0.8;
+
+  background:
+    repeating-conic-gradient(
+      from -35deg at 5% 5%,
+      #305c38 0deg 3deg,
+      transparent 3deg 9deg,
+      #47774b 9deg 12deg,
+      transparent 12deg 18deg
+    );
+
+  mask-image:
+    radial-gradient(
+      ellipse at top left,
+      black 0%,
+      black 20%,
+      transparent 75%
+    );
+}
+
+.festive-branch-left {
+  top: 0;
+  left: 0;
+}
+
+.festive-branch-right {
+  top: 0;
+  right: 0;
+
+  transform: scaleX(-1);
+}
+
+
+/* Rotes Geschenkband */
+
+.festive-ribbon {
+  position: absolute;
+
+  z-index: 2;
+
+  top: 27px;
+  left: -58px;
+
+  width: 230px;
+  height: 30px;
+
+  transform: rotate(-35deg);
+
+  background:
+    linear-gradient(
+      180deg,
+      #d34450,
+      #a51f32 40%,
+      #751323
+    );
+
+  box-shadow:
+    0 4px 8px rgba(0,0,0,0.2);
+
+  pointer-events: none;
+}
+
+
+/* Rote Weihnachtskugeln */
+
+.festive-ornament {
+  position: absolute;
+
+  z-index: 2;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      #ff9a94,
+      #c92c3c 25%,
+      #8c1426 65%,
+      #510914
+    );
+
+  box-shadow:
+    0 8px 15px rgba(0,0,0,0.3);
+
+  pointer-events: none;
+}
+
+.festive-ornament::before {
+  content: "";
+
+  position: absolute;
+
+  top: -7px;
+  left: 35%;
+
+  width: 30%;
+  height: 9px;
+
+  border-radius: 2px;
+
+  background: #d7ad60;
+}
+
+.festive-ornament::after {
+  content: "";
+
+  position: absolute;
+
+  top: -100px;
+  left: 50%;
+
+  height: 93px;
+  width: 1px;
+
+  background: #d7ad60;
+}
+
+.ornament-one {
+  width: 48px;
+  height: 48px;
+
+  right: 45px;
+  top: 50px;
+}
+
+.ornament-two {
+  width: 30px;
+  height: 30px;
+
+  right: 105px;
+  top: 25px;
+}
+
+
+/* Wuensche, die Freude machen */
+
+.festive-original-hero {
+  padding-top: 20px !important;
+  padding-bottom: 35px !important;
+
+  min-height: 0 !important;
+}
+
+.festive-original-hero h1 {
+  color: #173d2c;
+}
+
+.festive-original-hero h1 em {
+  color: #37634a;
+}
+
+
+/* Bessere Lesbarkeit der Preise */
+
+.christmas-product-price {
+  background: #f8edda;
+  color: #173d2c;
+
+  border: 1px solid #d7ad60;
+  border-radius: 7px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  padding: 8px 14px;
+}
+
+.christmas-variant-price {
+  color: #8b2435;
+  font-weight: 700;
+}
+
+
+/* Reservierung weiterhin pausiert */
+
+.reservation-paused {
+  display: none !important;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+  #christmas-welcome {
+    padding: 40px 30px 30px;
+  }
+
+  #christmas-welcome
+  .christmas-info-item {
+
+    gap: 12px;
+    padding: 10px 15px;
+
+  }
+
+  .festive-info-icon {
+    flex-basis: 35px;
+
+    width: 35px;
+    height: 35px;
+  }
+
+  #christmas-welcome
+  .christmas-info-item strong {
+
+    font-size: 16px;
+
+  }
+
+  #christmas-welcome
+  .christmas-info-item span {
+
+    font-size: 14px;
+
+  }
+
+}
+
+
+/* =========================================
+   SMARTPHONE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  #christmas-welcome {
+    width: 94vw;
+
+    margin-top: 20px;
+    margin-bottom: 28px;
+
+    padding: 38px 20px 25px;
+
+    border-radius: 18px;
+  }
+
+  .festive-hohoho {
+    font-size: 38px;
+  }
+
+  #christmas-welcome .festive-heading {
+    font-size: clamp(30px, 8vw, 46px);
+
+    margin-bottom: 18px;
+  }
+
+  #christmas-welcome
+  .festive-introduction {
+
+    font-size: 15px;
+
+  }
+
+  #christmas-welcome
+  .christmas-information {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  #christmas-welcome
+  .christmas-info-item {
+
+    justify-content: flex-start;
+
+    padding: 18px 8px;
+
+  }
+
+  #christmas-welcome
+  .christmas-info-item
+  + .christmas-info-item {
+
+    border-left: none;
+
+    border-top: 1px solid
+      rgba(243,216,156,0.35);
+
+  }
+
+  .festive-info-icon {
+    flex-basis: 38px;
+
+    width: 38px;
+    height: 38px;
+  }
+
+  .festive-ribbon {
+    width: 160px;
+    height: 20px;
+
+    top: 18px;
+    left: -45px;
+  }
+
+  .festive-branch {
+    width: 110px;
+    height: 100px;
+  }
+
+  .ornament-one {
+    width: 26px;
+    height: 26px;
+
+    right: 18px;
+    top: 32px;
+  }
+
+  .ornament-two {
+    width: 16px;
+    height: 16px;
+
+    right: 50px;
+    top: 14px;
+  }
+
+  #christmas-welcome .festive-signature {
+    font-size: 21px;
+  }
+
+  .festive-original-hero {
+    padding-top: 10px !important;
+    padding-bottom: 25px !important;
+  }
+
+}
