@@ -388,3 +388,156 @@ window.WISHLIST_PRODUCTS = [
   ];
 
 })();
+
+
+/* =========================================
+   WEIHNACHTSWUNSCHLISTE 2026
+   Konkrete Preise – Stand 03.12.2026
+   ========================================= */
+
+(function () {
+
+  const products = window.WISHLIST_PRODUCTS;
+
+  if (!Array.isArray(products)) return;
+
+  /* Preise der Hauptprodukte */
+
+  const exactPrices = {
+
+    "bademantel": "ab 129 €",
+
+    "weltkarte": "ca. 23 €",
+
+    "schaeler": "ca. 15,90 €",
+
+    "muetze": "ab 22,99 €",
+
+    "schal": "je nach Variante",
+
+    "muetze-schal-set": "ca. 89,95 €",
+
+    "schneidebrett": "ca. 41,62 €",
+
+    "daempfeinsatz": "ca. 12,98 €",
+
+    "pokerkarten": "ca. 8,59 €",
+
+    "buecher": "ab 9,95 €",
+
+    "delonghi-siebtraeger": "ab 119 €"
+
+  };
+
+
+  /* Preise der einzelnen Produktvarianten */
+
+  const exactVariantPrices = {
+
+    "bademantel": [
+      ["Maxi", "ca. 129 €"],
+      ["Kapuze", "ca. 149 €"]
+    ],
+
+    "muetze": [
+      ["Columbia", "ca. 22,99 €"],
+      ["Helly Hansen", "ca. 45 €"],
+      ["Black", "ca. 39,95 €"],
+      ["Wooden Earth", "ca. 39,95 €"]
+    ],
+
+    "schal": [
+      ["Marc", "ca. 59,95 €"],
+      ["Hackett", "ca. 80 €"]
+    ],
+
+    "delonghi-siebtraeger": [
+      ["Silber", "ca. 119 €"],
+      ["Schwarz", "ca. 124 €"]
+    ]
+
+  };
+
+
+  /* Bücher einzeln bepreisen */
+
+  const bookPrices = [
+
+    "ca. 18 €",
+    "ca. 15 €",
+    "ca. 9,95 €",
+    "ca. 19,90 €"
+
+  ];
+
+
+  /* Preise aktualisieren */
+
+  products.forEach(product => {
+
+    if (exactPrices[product.id]) {
+
+      product.price = exactPrices[product.id];
+
+    }
+
+    if (!Array.isArray(product.links)) return;
+
+
+    /* Bücher */
+
+    if (product.id === "buecher") {
+
+      product.links.forEach((link, index) => {
+
+        if (bookPrices[index]) {
+
+          link.price = bookPrices[index];
+
+        }
+
+      });
+
+      return;
+
+    }
+
+
+    /* Einzelprodukte */
+
+    if (
+      product.links.length === 1 &&
+      exactPrices[product.id]
+    ) {
+
+      product.links[0].price =
+        exactPrices[product.id];
+
+    }
+
+
+    /* Produktvarianten */
+
+    const variants =
+      exactVariantPrices[product.id] || [];
+
+    product.links.forEach(link => {
+
+      const label = String(link.label || "")
+        .toLowerCase();
+
+      const match = variants.find(([keyword]) =>
+        label.includes(keyword.toLowerCase())
+      );
+
+      if (match) {
+
+        link.price = match[1];
+
+      }
+
+    });
+
+  });
+
+})();
