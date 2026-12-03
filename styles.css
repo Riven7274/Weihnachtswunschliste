@@ -344,3 +344,234 @@ a {
     font-size: 14px;
   }
 }
+
+
+/* =========================================
+   WEIHNACHTSDESIGN 2026 – FESTLICH
+   ========================================= */
+
+:root {
+  --christmas-green: #173d2c;
+  --christmas-red: #8b2435;
+  --christmas-gold: #c9a45c;
+  --christmas-cream: #fff8eb;
+  --christmas-border: #dcc79f;
+}
+
+/* Warmer Hintergrund der gesamten Website */
+
+html {
+  background: #fff8eb;
+}
+
+body {
+  background: radial-gradient(
+    ellipse at top,
+    #f3e5cc 0%,
+    #fff8eb 55%,
+    #f5ead8 100%
+  );
+  background-attachment: fixed;
+}
+
+/* Weihnachtliche Kopfzeile */
+
+header {
+  border-bottom: 3px solid #c9a45c;
+}
+
+.hero-copy h1 {
+  color: #173d2c;
+  font-family: Georgia, serif;
+}
+
+/* Festlicher Begrüßungsbereich */
+
+.christmas-welcome {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 42px 28px;
+  border: 2px solid #c9a45c;
+  border-radius: 18px;
+
+  background: radial-gradient(
+    ellipse at top,
+    #315a43,
+    #173d2c 65%,
+    #102e20
+  );
+
+  color: #fff8eb;
+
+  box-shadow:
+    0 10px 30px rgba(23, 61, 44, 0.20),
+    inset 0 0 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Goldene Zierlinien */
+
+.christmas-welcome::before,
+.christmas-welcome::after {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 80%;
+  margin: 0 auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c9a45c,
+    #f4dfad,
+    #c9a45c,
+    transparent
+  );
+}
+
+.christmas-welcome::before {
+  margin-bottom: 22px;
+}
+
+.christmas-welcome::after {
+  margin-top: 22px;
+}
+
+/* Festliche Überschrift */
+
+.christmas-welcome h2 {
+  color: #fff8eb;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.christmas-welcome p {
+  color: #f5e8ce;
+  line-height: 1.8;
+}
+
+/* Sterne und Schneeflocken */
+
+.christmas-decoration {
+  color: #e6c681;
+  font-size: 30px;
+  letter-spacing: 14px;
+  text-shadow: 0 0 14px rgba(230,198,129,0.4);
+}
+
+/* Informationsfelder */
+
+.christmas-information {
+  gap: 14px;
+}
+
+.christmas-info-item {
+  background: #fff8eb;
+  border: 1px solid #c9a45c;
+  border-radius: 12px;
+  padding: 20px 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+.christmas-info-item strong {
+  color: #8b2435;
+  font-size: 15px;
+}
+
+.christmas-info-item span {
+  color: #173d2c;
+  font-size: 14px;
+}
+
+/* Persönlicher Abschluss */
+
+.christmas-welcome .christmas-signature {
+  color: #e6c681;
+  font-size: 23px;
+  font-family: Georgia, serif;
+}
+
+/* Preise deutlicher hervorheben */
+
+.christmas-product-price {
+  background: #173d2c;
+  color: #fff8eb;
+  border: 1px solid #c9a45c;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 14px;
+}
+
+.christmas-variant-price {
+  color: #8b2435;
+  font-weight: 700;
+}
+
+/* Produktkarten dezent weihnachtlich */
+
+.product-card {
+  background-color: #ffffff;
+  border: 1px solid #dcc79f;
+  box-shadow: 0 4px 16px rgba(23,61,44,0.07);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.product-card:hover {
+  border-color: #c9a45c;
+  box-shadow: 0 8px 24px rgba(23,61,44,0.14);
+  transform: translateY(-2px);
+}
+
+/* Produktbilder weiterhin neutral */
+
+.product-card img {
+  background-color: #ffffff;
+}
+
+/* Festliche Fußzeile */
+
+footer {
+  border-top: 2px solid #c9a45c;
+}
+
+/* Reservierungsbuttons bleiben ausgeblendet */
+
+.reservation-paused {
+  display: none !important;
+}
+
+/* Smartphone-Anpassungen */
+
+@media (max-width: 650px) {
+
+  .christmas-welcome {
+    padding: 28px 16px;
+    border-radius: 14px;
+  }
+
+  .christmas-welcome h2 {
+    font-size: 32px;
+  }
+
+  .christmas-decoration {
+    font-size: 24px;
+    letter-spacing: 10px;
+  }
+
+  .christmas-information {
+    grid-template-columns: 1fr;
+  }
+
+  .christmas-info-item {
+    padding: 14px;
+  }
+
+  .christmas-product-price {
+    font-size: 15px;
+  }
+}
