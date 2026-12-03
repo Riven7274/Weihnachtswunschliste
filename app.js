@@ -811,3 +811,273 @@ async function loadReservations() {
 }
 
 loadReservations();
+
+
+/* =========================================
+   WEIHNACHTSWUNSCHLISTE 2026
+   Weihnachtsmodus und Reservierungspause
+   ========================================= */
+
+(function () {
+
+  const RESERVATIONS_PAUSED = true;
+
+  /* Persönliche Weihnachtsbegrüßung */
+
+  function addChristmasWelcome() {
+
+    const hero = document.querySelector(".hero-copy");
+
+    if (!hero) return;
+
+    if (document.getElementById("christmas-welcome")) {
+      return;
+    }
+
+    const welcome = document.createElement("section");
+
+    welcome.id = "christmas-welcome";
+    welcome.className = "christmas-welcome";
+
+    welcome.innerHTML = `
+      <div class="christmas-decoration"
+           aria-hidden="true">
+        ✦ ❄ ✦
+      </div>
+
+      <h2>Frohe Weihnachten!</h2>
+
+      <p>
+        Dieses Jahr habe ich gemeinsam mit
+        Chetty meine Weihnachtswünsche
+        für euch zusammengestellt.
+      </p>
+
+      <p>
+        Hier findet ihr eine Auswahl an Dingen,
+        über die ich mich sehr freuen würde.
+      </p>
+
+      <div class="christmas-information">
+
+        <div class="christmas-info-item">
+          <strong>🎁 Geschenkebudget</strong>
+          <span>150 € pro Person</span>
+        </div>
+
+        <div class="christmas-info-item">
+          <strong>💬 Abstimmung</strong>
+          <span>
+            Bitte stimmt euch vor dem Kauf
+            kurz über WhatsApp ab, damit
+            nichts doppelt gekauft wird.
+          </span>
+        </div>
+
+        <div class="christmas-info-item">
+          <strong>🏷️ Preise</strong>
+          <span>
+            Die angegebenen Preise dienen
+            der Orientierung und können
+            je nach Händler und Angebot
+            abweichen.
+          </span>
+        </div>
+
+      </div>
+
+      <p class="christmas-signature">
+        Viel Spaß beim Stöbern! 🎄
+      </p>
+    `;
+
+    hero.appendChild(welcome);
+  }
+
+
+  /* Reservierungsfunktion vorläufig ausblenden */
+
+  function hideReservationButtons() {
+
+    if (!RESERVATIONS_PAUSED) return;
+
+    const reservationLabels = [
+      "wunsch reservieren",
+      "reservieren",
+      "bereits reserviert",
+      "meine reservierungen",
+      "reservierung freigeben",
+      "reservierung aufheben",
+      "reservierung stornieren"
+    ];
+
+    document.querySelectorAll(
+      'button, [role="button"], a'
+    ).forEach(element => {
+
+      const label = element.textContent
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+
+      if (reservationLabels.includes(label)) {
+
+        element.classList.add(
+          "reservation-paused"
+        );
+
+        element.hidden = true;
+      }
+    });
+
+    const dialog = document.getElementById(
+      "reserve-dialog"
+    );
+
+    if (
+      dialog &&
+      dialog.open &&
+      typeof dialog.close === "function"
+    ) {
+      dialog.close();
+    }
+  }
+
+
+  /* Fehlende Preise in der Übersicht ergänzen */
+
+  function addMissingOverviewPrices() {
+
+    const products = window.WISHLIST_PRODUCTS || [];
+
+    document.querySelectorAll(
+      "main h2, main h3, main h4"
+    ).forEach(heading => {
+
+      const product = products.find(item =>
+        item.name === heading.textContent.trim()
+      );
+
+      if (!product || !product.price) return;
+
+      const parent = heading.parentElement;
+
+      if (!parent) return;
+
+      if (parent.querySelector(
+        ".christmas-product-price"
+      )) return;
+
+      if (parent.textContent.includes(
+        String(product.price)
+      )) return;
+
+      const price = document.createElement("p");
+
+      price.className = "christmas-product-price";
+      price.textContent = product.price;
+
+      heading.insertAdjacentElement(
+        "afterend",
+        price
+      );
+    });
+  }
+
+
+  /* Preise einzelner Produktvarianten ergänzen */
+
+  function addVariantPrices() {
+
+    const products = window.WISHLIST_PRODUCTS || [];
+
+    const productLinks = products.flatMap(product =>
+      Array.isArray(product.links)
+        ? product.links
+        : []
+    );
+
+    document.querySelectorAll(
+      "main a[href]"
+    ).forEach(anchor => {
+
+      const link = productLinks.find(item =>
+        item.url === anchor.getAttribute("href")
+      );
+
+      if (!link || !link.price) return;
+
+      if (anchor.querySelector(
+        ".christmas-variant-price"
+      )) return;
+
+      if (anchor.textContent.includes(
+        String(link.price)
+      )) return;
+
+      const price = document.createElement("span");
+
+      price.className = "christmas-variant-price";
+
+      price.textContent = " · " + link.price;
+
+      anchor.appendChild(price);
+    });
+  }
+
+
+  /* Weihnachtsmodus aktualisieren */
+
+  function updateChristmasMode() {
+
+    addChristmasWelcome();
+    hideReservationButtons();
+    addMissingOverviewPrices();
+    addVariantPrices();
+  }
+
+
+  /* Auch nach Navigation und Filterwechsel anwenden */
+
+  function initializeChristmasMode() {
+
+    updateChristmasMode();
+
+    let updateScheduled = false;
+
+    const observer = new MutationObserver(() => {
+
+      if (updateScheduled) return;
+
+      updateScheduled = true;
+
+      requestAnimationFrame(() => {
+
+        updateScheduled = false;
+
+        updateChristmasMode();
+      });
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+
+  /* Initialisierung */
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeChristmasMode
+    );
+
+  } else {
+
+    initializeChristmasMode();
+  }
+
+})();
