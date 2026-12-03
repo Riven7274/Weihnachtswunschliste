@@ -1081,3 +1081,271 @@ loadReservations();
   }
 
 })();
+
+
+/* =========================================
+   WEIHNACHTSDESIGN 2026
+   Neuer Aufbau der Startseite
+   ========================================= */
+
+(function () {
+
+  function redesignChristmasHomepage() {
+
+    const welcome = document.getElementById(
+      "christmas-welcome"
+    );
+
+    const heroCopy = document.querySelector(
+      ".hero-copy"
+    );
+
+    if (!welcome || !heroCopy) return;
+
+    if (welcome.dataset.festiveDesign === "true") {
+      return;
+    }
+
+    welcome.dataset.festiveDesign = "true";
+
+    /* Weihnachtsbanner */
+
+    welcome.innerHTML = `
+
+      <div class="festive-snow"
+           aria-hidden="true">
+        <span>✦</span>
+        <span>❄</span>
+        <span>✧</span>
+        <span>❄</span>
+        <span>✦</span>
+      </div>
+
+      <div class="festive-branch festive-branch-left"
+           aria-hidden="true">
+      </div>
+
+      <div class="festive-branch festive-branch-right"
+           aria-hidden="true">
+      </div>
+
+      <div class="festive-ribbon"
+           aria-hidden="true">
+      </div>
+
+      <div class="festive-content">
+
+        <div class="festive-hohoho">
+          Ho Ho Ho
+          <span aria-hidden="true">🎅</span>
+        </div>
+
+        <h2 class="festive-heading">
+          Frohe Weihnachten!
+        </h2>
+
+        <p class="festive-introduction">
+          Dieses Jahr habe ich gemeinsam mit Chetty
+          meine Weihnachtswünsche für euch
+          zusammengestellt.
+        </p>
+
+        <p class="festive-introduction">
+          Hier findet ihr eine kleine Auswahl an
+          Dingen, über die ich mich sehr freuen würde.
+        </p>
+
+        <div class="festive-gold-divider">
+          <span>✦</span>
+        </div>
+
+        <div class="christmas-information">
+
+          <div class="christmas-info-item">
+
+            <div class="festive-info-icon"
+                 aria-hidden="true">
+              <svg viewBox="0 0 48 48"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="2.5"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+                <rect x="7" y="21"
+                      width="34" height="22" rx="2"/>
+                <rect x="4" y="14"
+                      width="40" height="8" rx="2"/>
+                <path d="M24 14V43"/>
+                <path d="M24 14
+                         C8 14 9 2 17 5
+                         C21 6 24 14 24 14Z"/>
+                <path d="M24 14
+                         C40 14 39 2 31 5
+                         C27 6 24 14 24 14Z"/>
+              </svg>
+            </div>
+
+            <div>
+              <strong>Geschenkebudget</strong>
+              <span>150 € pro Person</span>
+            </div>
+
+          </div>
+
+          <div class="christmas-info-item">
+
+            <div class="festive-info-icon"
+                 aria-hidden="true">
+              <svg viewBox="0 0 48 48"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="2.5"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+                <path d="M24 5
+                         C12 5 5 12 5 23
+                         C5 29 8 33 12 36
+                         L7 44
+                         L21 39
+                         C34 41 43 33 43 23
+                         C43 12 35 5 24 5Z"/>
+                <circle cx="15" cy="23" r="1.5"/>
+                <circle cx="24" cy="23" r="1.5"/>
+                <circle cx="33" cy="23" r="1.5"/>
+              </svg>
+            </div>
+
+            <div>
+              <strong>Abstimmung</strong>
+              <span>
+                Bitte stimmt euch vor dem Kauf
+                kurz über WhatsApp ab, damit
+                nichts doppelt gekauft wird.
+              </span>
+            </div>
+
+          </div>
+
+          <div class="christmas-info-item">
+
+            <div class="festive-info-icon"
+                 aria-hidden="true">
+              <svg viewBox="0 0 48 48"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="2.5"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+                <path d="M5 25
+                         L25 5
+                         H43
+                         V23
+                         L23 43Z"/>
+                <circle cx="34" cy="14" r="3"/>
+              </svg>
+            </div>
+
+            <div>
+              <strong>Preise</strong>
+              <span>
+                Die angegebenen Preise dienen
+                der Orientierung und können
+                je nach Angebot variieren.
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="festive-signature">
+          Viel Spaß beim Stöbern!
+        </p>
+
+      </div>
+
+      <div class="festive-ornament ornament-one"
+           aria-hidden="true"></div>
+
+      <div class="festive-ornament ornament-two"
+           aria-hidden="true"></div>
+
+    `;
+
+    /* Bestehende Einleitung ermitteln */
+
+    const heroSection =
+      heroCopy.closest(".hero") ||
+      heroCopy.parentElement;
+
+    /* Weihnachtsbanner vor die Einleitung verschieben */
+
+    if (heroSection && heroSection.parentElement) {
+
+      heroSection.parentElement.insertBefore(
+        welcome,
+        heroSection
+      );
+
+      heroSection.classList.add(
+        "festive-original-hero"
+      );
+
+    }
+
+    /* Veralteten Reservierungshinweis entfernen */
+
+    const paragraphs = heroCopy.querySelectorAll("p");
+
+    paragraphs.forEach(paragraph => {
+
+      if (
+        paragraph.textContent
+          .toLowerCase()
+          .includes("reservieren")
+      ) {
+
+        paragraph.textContent =
+          "Hier findest du eine Auswahl meiner " +
+          "Wünsche – eine kleine Sammlung an Dingen, " +
+          "über die ich mich sehr freuen würde.";
+
+      }
+
+    });
+
+  }
+
+  /* Initialisierung nach dem Laden der Seite */
+
+  function initializeFestiveHomepage() {
+
+    redesignChristmasHomepage();
+
+    const observer = new MutationObserver(() => {
+
+      redesignChristmasHomepage();
+
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
+  }
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeFestiveHomepage
+    );
+
+  } else {
+
+    initializeFestiveHomepage();
+
+  }
+
+})();
